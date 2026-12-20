@@ -1,0 +1,42 @@
+@use "mixins" as *;
+
+.button{
+  overflow: hidden;
+  position: relative;
+  &::before,&::after,.center{
+    display: block;
+    content: "";
+    background-color: rgba(114, 151, 195, 0.573);
+    @include distance(100%,25%);
+    transition-duration: 1s;
+  }
+  &::before{
+    @include position($t:0,$l:100%);
+  }
+  &::after{
+    @include position($b:0%,$l:100%);
+  }
+
+  .center{
+    @include position($t:50%,$r:100%);
+    transform: translateY(-50%);
+    @include distance(100%,48%);
+
+  }
+
+  &.active
+  ,&:hover{
+    color: #fff;
+    &::before,&::after{
+      left: 0;
+    }
+    .center{
+      right: 0%;
+    }
+  }
+
+}
+.text{
+  position: relative;
+  z-index: 10;
+}

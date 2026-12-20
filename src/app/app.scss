@@ -1,0 +1,364 @@
+@use "../../public/assets/scss/abstracts/" as *;
+
+header{
+  height: 100vh;
+  background-image:url("../../public/assets/images/header.jpg") ;
+  @include backGround(center,no-repeat,center);
+  position: relative;
+
+  .navbar{
+    border-radius: 10px;
+    border: 2px solid rgba(114, 151, 195, 0.573);
+    @include position($p:absolute,$t:10px,$l:50%,$z:50);
+    transform: translateX(-50%);
+    width: 95%;
+    background-color: rgba(21, 51, 87, 0.217);
+    @include respond(350){
+
+      background-color: rgba(21, 51, 87, 0.525);
+    }
+    .navbar-brand{
+      width: 20%;
+      @include respond(350){
+        width: 45%;
+
+      }
+      @include respond(650){
+        width: 35%;
+      }
+      @include respond(850){
+        width: 25%;
+      }
+      @include respond(1050){
+        width: 20%;
+      }
+    }
+    .navbar-toggler{
+      @include respond(350){
+        @include distance(40px,40px);
+        @include flex(space-evenly,center,$fd:column);
+        border-color: rgba(53, 135, 236, 0.573);
+        &:focus{
+          box-shadow: none;
+        }
+        span{
+          display: block;
+          background-color: rgba(53, 135, 236, 0.573) ;
+          width: 20px;
+          height: 1px;
+        }
+      }
+      @include respond(1050){
+        display: none;
+      }
+    }
+
+    .navbar-nav{
+      column-gap: 15px;
+      @include respond(350){
+        text-align: center;
+        row-gap: 15px;
+        margin: auto;
+      }
+      .nav-link{
+        // background-color: #ccc;
+        color: #ccc;
+        font-size: 18px;
+        font-weight: 600;
+        border-radius: 10px;
+        transition-duration:.5s ;
+        &.active,&:hover{
+          color: #fff;
+        }
+        .center{
+          height: 50%;
+        }
+        @include respond(350){
+          width: fit-content;
+        }
+      }
+    }
+  }
+
+  .container{
+    height: 100%;
+    position: relative;
+    color: #fff;
+    .content{
+      @include flex($ai:center);
+      border-radius: 5px;
+      border: 2px solid rgba(55, 124, 208, 0.573);
+      background-image: linear-gradient(115deg,rgba(255, 255, 255, 0.14));
+      @include position($p:absolute,$t:50%,$l:50%);
+      transform: translate(-50%,-50%);
+      @include distance(95%,63%);
+      padding-left: 30px;
+      overflow: hidden;
+      @include respond(350){
+        padding-left: 15px;
+      }
+      &::before{
+        content: "";
+        @include position($p:absolute,$t:0,$l:0);
+        display: block;
+        border-radius: 5px;
+        transform: rotate(-45deg) translate(-25%,-120%);
+        @include distance(100%,100%);
+
+        background-color: rgba(255, 255, 255, 0.4);
+        @include respond(350){
+          @include distance(100%,100%);
+          transform: rotate(-60deg)  translate(0%,-80%);
+        }
+        @include respond(450){
+          transform: rotate(-45deg)  translate(0%,-80%);
+        }
+        @include respond(850){
+          @include distance(85%,65%);
+          transform: rotate(-45deg) translate(-30%,-90%);
+        }
+        @include respond(1050){
+          transform: rotate(-45deg) translate(-30%,-120%);
+        }
+      }
+      .box{
+        width: 40%;
+        @include respond(350){
+          width: 100%;
+        }
+        @include respond(450){
+          width: 80%;
+        }
+        @include respond(450){
+          width: 70%;
+        }
+        @include respond(850){
+          width: 55%;
+        }
+        @include respond(850){
+          width: 40%;
+        }
+        h1{
+          font-size: 40px;
+          @include respond(350){
+            font-size: 35px;
+          }
+          @include respond(1250){
+            font-size: 40px;
+          }
+        }
+        p{
+          color: #ccc;
+          @include respond(350){
+            font-size: 18px;
+          }
+          @include respond(1250){
+            font-size: 16px;
+          }
+        }
+        button{
+          font-size: 18px;
+          font-weight: 500;
+          border: 2px solid rgba(53, 135, 236, 0.573);
+          @include respond(350){
+            font-size: 16px;
+          }
+          a{
+            transition-duration: .5s;
+            color:rgba(53, 135, 236, 0.573);
+          }
+          &:hover{
+              a{
+                color: #fff;
+              }
+            }
+        }
+      }
+
+    }
+
+  }
+}
+
+#Products{
+  background-image: url("../../public/assets/images/products-bg.jpeg");
+  .title{
+    color: #fff;
+    background-color: rgba(19, 24, 33,.9) ;
+    padding: 20px;
+    h3,h5{
+      margin: 0
+    }
+    .counters{
+
+      .counter{
+        padding-block: 5px;
+        border: 1px solid #304059;
+        background-color: #182334;
+        @include flex(center,center);
+        column-gap: 10px;
+        transform: scale(1);
+        transition-duration: .5s;
+        &:hover{
+          transform: scale(1.1);
+          border-color:#3f5eb0;
+
+        }
+        h5{
+          font-size: 20px;
+          @include respond(350){
+            font-size: 14px;
+          }
+          @include respond(1050){
+            font-size: 17px;
+          }
+
+        }
+        p{
+          margin: 0;
+          color: #486fb3;
+          font-size: 22px;
+          @include respond(350){
+            font-size: 17px;
+          }
+          @include respond(1050){
+            font-size: 19px;
+          }
+        }
+      }
+    }
+  }
+  .row{
+    row-gap: 15px;
+    @include respond(650){
+      row-gap: 20px;
+
+    }
+
+    .product{
+      .card{
+        overflow: hidden;
+        background-color: #121721;
+        color: #fff;
+        border: 1px solid #1e232d ;
+        transition-duration: .5s;
+        border-radius: 15px;
+        &:hover{
+          transform: translateY(-10px);
+          border: 1px solid #3f5eb0;
+          box-shadow:
+            0 0 0 1px rgba(59, 130, 246, 0.35),
+            0 0 22px rgba(37, 99, 235, 0.38),
+            0 14px 28px rgba(2, 6, 23, 0.65),
+            inset 0 0 14px rgba(37, 99, 235, 0.14);
+        }
+        @include respond(350){
+          width: 280px;
+        }
+
+        @include respond(650){
+          width: initial;
+        }
+
+        img{
+          margin: 5px auto;
+          border-radius: 15px;
+          transform: scale(.95);
+          transition-duration: .5s;
+          &:hover{
+            transform: scale(1.01);
+            margin:0 ;
+            border-radius: 0;
+          }
+          @include respond(350){
+            margin: 2px auto;
+          }
+        }
+        .card-body{
+          h5{
+            font-size: 18px;
+            @include respond(650){
+              font-size: 17px;
+            }
+            @include respond(850){
+              font-size: 15px;
+            }
+
+          }
+          .price{
+            color: #3862d2;
+            font-size: 20px;
+            font-weight: bold;
+          }
+          .subtotal{
+            color: #ccc;
+            font-size: 14px;
+          }
+          .qun{
+            background-color: #2762e5;
+            font-size: 18px;
+          }
+          .btn{
+            width: 105px;
+            transform: translateY(0);
+            transition-duration: .5s;
+            transition-property: all;
+            &:hover{
+              transform: translateY(-2px);
+            }
+            @include respond(850){
+              width: 90px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+}
+
+footer{
+  background-color: #111720 ;
+  border-top: 2px solid #3d568e;
+  .content{
+    .box{
+      .item{
+        @include flex($ai:center);
+        column-gap: 15px;
+        .dot{
+          @include distance(6px,6px);
+          background-color: #2762e5;
+          border-radius: 50%;
+          display: block;
+        }
+        a{
+         color: #555;
+         font-size: 15px;
+         transition-duration: .5s;
+        }
+
+        p{
+         color: #555;
+          .me{
+            font-weight: 600;
+            color: #2762e5;
+          }
+        }
+        .social{
+          border: 1px solid #555;
+          border-radius: 5px;
+          @include flex(center,center);
+          @include distance(30px,30px);
+          transition-duration: .5s;
+          a:hover{
+            color: #2762e5;
+          }
+          &:hover{
+            border-color: #2762e5;
+          }
+        }
+      }
+
+    }
+  }
+}

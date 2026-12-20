@@ -1,1 +1,22 @@
 /* You can add global styles to this file, and also import other style files */
+
+
+@import "bootstrap/scss/bootstrap";
+
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: rgba(19, 24, 33,.9);
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #3f5eb0;
+  border-radius: 20px;
+}
