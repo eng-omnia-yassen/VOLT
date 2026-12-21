@@ -3,7 +3,7 @@
 header{
   height: 100vh;
   background-image:url("../../public/assets/images/header.jpg") ;
-  @include backGround(center,no-repeat,center);
+  @include backGround(center,no-repeat,cover);
   position: relative;
 
   .navbar{
@@ -60,6 +60,13 @@ header{
         row-gap: 15px;
         margin: auto;
       }
+      .nav-item{
+        @include respond(350){
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+      }
       .nav-link{
         // background-color: #ccc;
         color: #ccc;
@@ -111,14 +118,17 @@ header{
           transform: rotate(-60deg)  translate(0%,-80%);
         }
         @include respond(450){
-          transform: rotate(-45deg)  translate(0%,-80%);
+          transform: rotate(-45deg)  translate(0%,-86%);
         }
         @include respond(850){
           @include distance(85%,65%);
-          transform: rotate(-45deg) translate(-30%,-90%);
+          transform: rotate(-45deg) translate(-30%,-97%);
         }
         @include respond(1050){
           transform: rotate(-45deg) translate(-30%,-120%);
+        }
+        @include respond(1250){
+          transform: rotate(-45deg) translate(-30%,-150%);
         }
       }
       .box{
@@ -321,44 +331,61 @@ footer{
   background-color: #111720 ;
   border-top: 2px solid #3d568e;
   .content{
-    .box{
-      .item{
-        @include flex($ai:center);
-        column-gap: 15px;
-        .dot{
-          @include distance(6px,6px);
-          background-color: #2762e5;
-          border-radius: 50%;
-          display: block;
-        }
-        a{
-         color: #555;
-         font-size: 15px;
-         transition-duration: .5s;
+    .row{
+      row-gap: 2px;
+      .box{
+        .item{
+          @include flex($ai:center);
+          column-gap: 10px;
+          .dot{
+            @include distance(6px,6px);
+            background-color: #2762e5;
+            border-radius: 50%;
+            display: block;
+          }
+          a{
+           color: #555;
+           font-size: 15px;
+           transition-duration: .5s;
+          }
+
+          p{
+           color: #555;
+            @include respond(650){
+                font-size: 14px;
+              }
+            @include respond(850){
+              font-size: initial;
+            }
+            .me{
+              font-weight: 600;
+              color: #2762e5;
+              @include respond(650){
+                font-weight: 370;
+              }
+              @include respond(850){
+                font-weight: 600;
+              }
+
+            }
+          }
+          .social{
+            border: 1px solid #555;
+            border-radius: 5px;
+            @include flex(center,center);
+            @include distance(30px,30px);
+            transition-duration: .5s;
+            a:hover{
+              color: #2762e5;
+            }
+            &:hover{
+              border-color: #2762e5;
+            }
+          }
         }
 
-        p{
-         color: #555;
-          .me{
-            font-weight: 600;
-            color: #2762e5;
-          }
-        }
-        .social{
-          border: 1px solid #555;
-          border-radius: 5px;
-          @include flex(center,center);
-          @include distance(30px,30px);
-          transition-duration: .5s;
-          a:hover{
-            color: #2762e5;
-          }
-          &:hover{
-            border-color: #2762e5;
-          }
-        }
       }
-
     }
+
   }
 }
